@@ -147,6 +147,42 @@
   </div>
 </section>
 
+<section class="proof" id="proof">
+  <div class="wrap">
+    <span class="eyebrow">Proof from OCI</span>
+    <h2>Measured on the live service, not on a slide</h2>
+    <p class="sub">Every figure below comes from the running agent and from OCI Monitoring, December 2026.</p>
+
+    <div class="pgrid">
+      <div class="panel ringp">
+        <h3>Platform checklist</h3>
+        <div class="ringwrap"><svg id="ring" viewBox="0 0 240 240" role="img" aria-label="Three of six platform capabilities proven"></svg>
+          <div class="ringc"><b>3 of 6</b><span>proven live</span></div></div>
+        <ul class="caps" id="caps"></ul>
+      </div>
+
+      <div class="pcol">
+        <div class="panel">
+          <div class="phd"><h3>AI analysis time, 4 leads</h3><span class="tag">seconds</span></div>
+          <div class="bars" id="bars"></div>
+          <p class="pnote">Each run sends four leads; each lead is one call to the AI model. Running on OCI, next to the model, beats the laptop every time.</p>
+        </div>
+        <div class="panel">
+          <div class="phd"><h3>Versions on the hosted app</h3><span class="tag">one-click rollback</span></div>
+          <div class="tl">
+            <div class="tlrail"><span></span></div>
+            <div class="tlv old"><i></i><b>v0.1.0</b><small>4 Dec · rules only</small><em>Inactive, kept for rollback</em></div>
+            <div class="tlv now"><i></i><b>v0.2.0</b><small>7 Dec · rules + AI model</small><em>Active, serving now</em></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tiles" id="tiles"></div>
+    <p class="note">Monitoring figures from the hosted app's OCI Monitoring tab after one analysis call; timings from the agent's own responses.</p>
+  </div>
+</section>
+
 <footer>
   <div class="wrap">
     <span>Agents on OCI by Lakhshit · December 2026</span>
@@ -221,6 +257,20 @@ run.addEventListener('click',()=>{
     meta.innerHTML=`<span>${picks.length} lead${picks.length>1?'s':''} analysed</span><span>Model: LLM via OCI Generative AI</span><span>Replica …deplok9c58 · v0.2.0</span>`;
     busy=false;run.disabled=false});
 });
+const CAPS=[['Secure hosting','ok','Live on Hosted Applications'],['Authentication','ok','Unsigned calls blocked'],['Observability','ok','Calls, time, replicas, CPU'],['Scaling','part','Autoscaling set, load test next'],['Persistent storage','part','Chosen at app creation'],['Sandboxes','next','Next to test']];
+const COL={ok:'#3FA19C',part:'#D9A441',next:'#5A514D'};
+{const ring=document.getElementById('ring'),cx=120,cy=120,R=96,r=72,gap=4;let s='';
+ const pt=(a,rad)=>[cx+rad*Math.cos(a),cy+rad*Math.sin(a)];
+ CAPS.forEach(([t,k],i)=>{const a0=(-90+i*60+gap/2)*Math.PI/180,a1=(-90+(i+1)*60-gap/2)*Math.PI/180;
+  const [x0,y0]=pt(a0,R),[x1,y1]=pt(a1,R),[x2,y2]=pt(a1,r),[x3,y3]=pt(a0,r);
+  s+=`<path d="M${x0} ${y0} A${R} ${R} 0 0 1 ${x1} ${y1} L${x2} ${y2} A${r} ${r} 0 0 0 ${x3} ${y3} Z" fill="${COL[k]}" opacity="${k==='next'?.55:.95}" class="seg" style="animation-delay:${i*.12}s"><title>${esc(t)}</title></path>`});
+ s+=`<circle cx="${cx}" cy="${cy}" r="${r-10}" fill="none" stroke="#3A3330" stroke-dasharray="2 6"/>`;
+ ring.innerHTML=s;
+ document.getElementById('caps').innerHTML=CAPS.map(([t,k,d])=>`<li><i style="background:${COL[k]}"></i><b>${esc(t)}</b><span>${esc(d)}</span></li>`).join('');}
+{const R=[['Laptop','29','lap'],['OCI run 1','17.4',''],['OCI run 2','20.9',''],['OCI run 3','15.0','best']],max=30;
+ document.getElementById('bars').innerHTML=R.map(([n,v,c])=>`<div class="br ${c}"><span class="bn">${n}</span><span class="bt"><span class="bf" style="--w:${v/max*100}%"></span></span><span class="bv">${v} s</span></div>`).join('');}
+{const T=[['1','call recorded','OCI Monitoring, number of calls'],['15 s','processing time','matches the agent’s own 15.0 s'],['1','active replica','steady, as configured'],['≈0','CPU in use','the agent mostly waits on the AI model'],['2 / 2','unsigned calls blocked','rejected before reaching the agent'],['0.7 s','health check','signed call from the laptop']];
+ document.getElementById('tiles').innerHTML=T.map(([b,l,s])=>`<div class="tile"><b>${b}</b><span>${esc(l)}</span><small>${esc(s)}</small></div>`).join('');}
 document.querySelectorAll('.art .hot').forEach(g=>{const go=()=>document.getElementById('app').scrollIntoView({behavior:'smooth'});g.addEventListener('click',go);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
 }
 </script>
