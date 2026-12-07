@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lead triage agent | Agents on OCI</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="A lead triage agent running on OCI Enterprise AI Hosted Applications: rules clean the data, an AI model reads sales notes and recommends who to call first.">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/app.css">
+</head>
+<body>
+<div class="bg">
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="/"><span class="mk tl">AO</span><span><b>Agents on OCI</b><small>by Lakhshit</small></span></a>
+      <nav class="links"><span class="live"><i></i>Agent v0.2.0 · OCI Hyderabad</span><span class="who" id="who"></span><button class="btn ghost small" id="signout" type="button">Sign out</button></nav>
+    </div>
+  </header>
+
+  <section class="intro">
+    <div class="wrap">
+      <span class="eyebrow">Lead triage agent</span>
+      <h1>Which lead should sales call <em class="tl">first?</em></h1>
+      <p class="lead">Pick leads, send them through OCI and watch the request travel: OCI sign-in, the hosted agent, the rules, the AI model, and back.</p>
+    </div>
+  </section>
+</div>
+
+<section class="appsec" id="app">
+  <div class="wrap">
+    <div class="app" id="win">
+      <div class="bar">
+        <span class="dots"><i></i><i></i><i></i></span>
+        <span class="url">POST /analyze</span>
+        <label class="sw">
+          <input type="checkbox" id="signed" checked>
+          <span class="knob"></span><span id="swl">Signed with OCI identity</span>
+        </label>
+      </div>
+
+      <div class="trace" id="trace" aria-label="Request trace">
+        <div class="rail"><span class="fill" id="fill"></span><span class="pkt" id="pkt"></span></div>
+        <ol class="stations" id="stations"></ol>
+      </div>
+
+      <div class="cols">
+        <div class="pane left">
+          <div class="ph"><h2>Leads from the CRM</h2><button class="lnk" id="all" type="button">Select all</button></div>
+          <div id="list" class="list"></div>
+          <button class="btn primary run" id="run" type="button">Analyze selected leads <span aria-hidden="true">→</span></button>
+          <p class="small">Sample leads written for this demo. Highlighted phrases are the signals the AI picked up.</p>
+        </div>
+        <div class="pane right">
+          <div class="ph"><h2>Agent response</h2><span class="status" id="status">Ready</span></div>
+          <div class="sum" id="sum" hidden></div>
+          <div id="out" class="resp">
+            <div class="empty">
+              <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" fill="none" stroke="#3FA19C" stroke-width="1.5" stroke-dasharray="3 6"/><circle cx="32" cy="32" r="16" fill="#1D2A29" stroke="#6CC3BE" stroke-width="2"/><path d="M26 32l4 4 8-9" fill="none" stroke="#6CC3BE" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <p>Pick leads and run the agent.<br>Watch the request travel through OCI above.</p>
+            </div>
+          </div>
+          <div class="meta" id="meta"></div>
+        </div>
+      </div>
+    </div>
+    <p class="note">Replay of real responses recorded from the live agent on OCI on 7 December 2026 (20.9 s for four leads; replay is shortened). The live agent accepts only requests signed with an OCI identity.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Agents on OCI by Lakhshit · December 2026</span>
+    <span>Reference: <a href="https://blogs.oracle.com/ai-and-datascience/building-agents-oci-eai-hostedapp-sandbox">From agent prototype to production (Oracle blog)</a></span>
+  </div>
+</footer>
+
+<script src="/assets/auth.js"></script>
+<script>
+{
+const s=AOAuth.session();
+if(!s){location.replace('/login.html?next=/app/');}
+else{
+document.getElementById('who').textContent='Signed in as '+s.name;
+document.getElementById("signout").addEventListener("click",()=>{AOAuth.signOut();location.replace('/login.html?out=1')});
+AOAuth.decryptText('/files/app.enc').then(txt=>{const L=JSON.parse(txt).leads;start(L)}).catch(()=>{AOAuth.signOut();location.replace('/login.html?expired=1')});
+}
+function start(L){
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ACT={nurture_campaign:'Nurture campaign',route_to_sales:'Route to sales',upsell_campaign:'Upsell campaign'};
+const ST=[['You','Signed request','M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0'],['OCI IAM','Checks identity','M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z'],['Hosted App','Agent v0.2.0','M4 6h16v5H4zM4 13h16v5H4zM7 8.5h.01M7 15.5h.01'],['Rules','Clean the record','M5 5h14M5 12h10M5 19h6'],['LLM','Reads the notes','M12 3v3M12 18v3M3 12h3M18 12h3M6 6l2 2M16 16l2 2M6 18l2-2M16 8l2-2M12 8a4 4 0 1 1 0 8 4 4 0 0 1 0-8z'],['Answer','Priority + next step','M5 12l4 4 10-10']];
+const stations=document.getElementById('stations');
+stations.innerHTML=ST.map(([t,s,p],i)=>`<li data-i="${i}"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="${p}"/></svg></span><b>${t}</b><small>${s}</small></li>`).join('');
+const sts=[...stations.children],fill=document.getElementById('fill'),pkt=document.getElementById('pkt');
+const pos=i=>(i/(ST.length-1))*100;
+const resetTrace=()=>{sts.forEach(s=>s.className='');fill.style.width='0%';pkt.style.left='0%';pkt.className='pkt';fill.className='fill'};
+const sel=new Set([0,2]);
+const list=document.getElementById('list'),out=document.getElementById('out'),meta=document.getElementById('meta'),st=document.getElementById('status'),run=document.getElementById('run'),signed=document.getElementById('signed'),swl=document.getElementById('swl'),sum=document.getElementById('sum');
+const mark=(t,sig)=>{let h=esc(t);sig.forEach(s=>{h=h.replace(esc(s),`<mark>${esc(s)}</mark>`)});return h};
+const drawList=()=>{list.innerHTML=L.map((l,i)=>`<label class="item${sel.has(i)?' on':''}"><input type="checkbox" data-i="${i}"${sel.has(i)?' checked':''}><span class="body"><span class="nm">${esc(l.name)}, ${esc(l.co)}</span><span class="sub">${l.id?esc(l.id):'<em>no lead ID</em>'} · ${esc(l.stage)}${l.score!=null?' · score '+l.score:''}</span><span class="nt">${mark(l.notes,l.sig)}</span></span></label>`).join('')};
+drawList();
+list.addEventListener('change',e=>{const i=+e.target.dataset.i;e.target.checked?sel.add(i):sel.delete(i);drawList()});
+document.getElementById('all').addEventListener('click',()=>{L.forEach((_,i)=>sel.add(i));drawList()});
+signed.addEventListener('change',()=>{swl.textContent=signed.checked?'Signed with OCI identity':'No sign-in (stranger)';document.getElementById('win').classList.toggle('unsigned',!signed.checked);resetTrace()});
+const card=(l,i)=>{const changed=l.r.action==='nurture_campaign';
+return `<article class="res ${l.ai.priority}" style="animation-delay:${i*0.18}s"><div class="rh"><h3>${esc(l.name)}, ${esc(l.co)}</h3><span class="pr ${l.ai.priority}">${l.ai.priority==='high'?'High priority':'Low priority'}</span></div>
+<div class="chips">${l.sig.map(s=>`<span>${esc(s)}</span>`).join('')}</div>
+<div class="vs"><div class="r"><em>Rules said</em><b>${esc(ACT[l.r.action])}</b>${l.r.issues.length?`<small>Flagged: ${esc(l.r.issues.join(', '))}</small>`:''}</div><div class="a"><em>AI next step${changed?' · changed the call':''}</em><b>${esc(l.ai.next)}</b></div></div>
+<p class="why"><span>Why:</span> ${esc(l.ai.reason)}</p><p class="mail"><span>Email opener:</span> “${esc(l.ai.email)}”</p></article>`};
+const step=(i,cls)=>{sts.forEach((s,j)=>{s.classList.toggle('done',j<i);s.classList.toggle('active',j===i)});fill.style.width=pos(i)+'%';pkt.style.left=pos(i)+'%';if(cls)sts[i].classList.add(cls)};
+let busy=false;
+run.addEventListener('click',()=>{
+  if(busy)return;
+  if(!sel.size){st.textContent='Select at least one lead';st.className='status warn';return}
+  busy=true;run.disabled=true;meta.textContent='';sum.hidden=true;resetTrace();
+  document.getElementById('trace').scrollIntoView({behavior:'smooth',block:'nearest'});
+  const picks=[...sel].sort().map(i=>L[i]);
+  st.textContent='Sending…';st.className='status think';
+  out.innerHTML='<div class="wait"><span></span><span></span><span></span><p>Request travelling through OCI</p></div>';
+  const T=[];const at=(ms,f)=>T.push(setTimeout(f,ms));
+  at(80,()=>step(0));
+  if(!signed.checked){
+    at(650,()=>{step(1,'bad');pkt.classList.add('stop');fill.classList.add('bad')});
+    at(1100,()=>{st.textContent='404 · blocked by OCI';st.className='status bad';
+      out.innerHTML='<div class="blocked"><svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#E8735F" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M9.5 9.5l5 5M14.5 9.5l-5 5"/></svg><b>The required information to complete authentication was not provided or was incorrect.</b><p>OCI stopped the request at the door. It never reached the agent. Switch “Signed with OCI identity” back on to run it.</p></div>';
+      meta.innerHTML='<span>No identity attached</span><span>Agent code not reached</span>';busy=false;run.disabled=false});
+    return;
+  }
+  at(550,()=>step(1,'ok'));at(1000,()=>step(2));at(1450,()=>step(3));
+  at(1900,()=>{step(4);st.textContent='AI reading notes…';out.querySelector('p')&&(out.querySelector('p').textContent='The AI model is reading each lead’s notes')});
+  at(2600+picks.length*250,()=>{
+    step(5);sts[5].classList.add('done');
+    const hi=picks.filter(l=>l.ai.priority==='high').length,lo=picks.length-hi;
+    sum.hidden=false;
+    sum.innerHTML=`<div class="meter"><span class="h" style="width:${hi/picks.length*100}%"></span><span class="l" style="width:${lo/picks.length*100}%"></span></div><div class="leg"><span><i class="h"></i>${hi} high priority</span><span><i class="l"></i>${lo} low priority</span></div>`;
+    out.innerHTML=picks.map(card).join('');
+    st.textContent='200 OK';st.className='status ok';
+    meta.innerHTML=`<span>${picks.length} lead${picks.length>1?'s':''} analysed</span><span>Model: LLM via OCI Generative AI</span><span>Replica …deplok9c58 · v0.2.0</span>`;
+    busy=false;run.disabled=false});
+});
+}
+}
+</script>
+</body>
+</html>
