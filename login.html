@@ -35,12 +35,16 @@
           <defs>
             <radialGradient id="core" cx=".5" cy=".4" r=".7"><stop offset="0" stop-color="#22403E"/><stop offset="1" stop-color="#151C1B"/></radialGradient>
             <radialGradient id="gold" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#F2CB7A"/><stop offset="1" stop-color="#B9822A"/></radialGradient>
+          <linearGradient id="hScan" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#3FA19C" stop-opacity="0"/><stop offset=".5" stop-color="#5FD0C8" stop-opacity=".75"/><stop offset="1" stop-color="#3FA19C" stop-opacity="0"/></linearGradient>
+            <radialGradient id="hHalo" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#D9A441" stop-opacity=".5"/><stop offset="1" stop-color="#D9A441" stop-opacity="0"/></radialGradient>
+            <clipPath id="hDoc"><rect x="18" y="54" width="176" height="122" rx="10"/></clipPath>
+            <filter id="hGlow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="2.6"/></filter>
           </defs>
 
-          <path class="flow" d="M194 120 C 236 120, 214 196, 224 214" fill="none" stroke="#6CC3BE" stroke-width="2.4" stroke-linecap="round"/>
-          <path class="flow" d="M188 318 C 214 318, 210 274, 224 262" fill="none" stroke="#D9A441" stroke-width="2.4" stroke-linecap="round"/>
-          <path class="flow" d="M334 206 C 372 186, 398 132, 430 118" fill="none" stroke="#E8735F" stroke-width="2.4" stroke-linecap="round"/>
-          <path class="flow" d="M330 268 C 352 288, 362 300, 382 318" fill="none" stroke="#E8735F" stroke-width="2.4" stroke-linecap="round"/>
+          <path class="flow" id="hf0" d="M194 120 C 236 120, 214 196, 224 214" fill="none" stroke="#6CC3BE" stroke-width="2.4" stroke-linecap="round"/>
+          <path class="flow" id="hf1" d="M188 318 C 214 318, 210 274, 224 262" fill="none" stroke="#D9A441" stroke-width="2.4" stroke-linecap="round"/>
+          <path class="flow" id="hf2" d="M334 206 C 372 186, 398 132, 430 118" fill="none" stroke="#E8735F" stroke-width="2.4" stroke-linecap="round"/>
+          <path class="flow" id="hf3" d="M330 268 C 352 288, 362 300, 382 318" fill="none" stroke="#E8735F" stroke-width="2.4" stroke-linecap="round"/>
 
           <g aria-label="Step 1: build and test on a laptop"><title>Build and test on a laptop</title>
             <rect x="18" y="54" width="176" height="122" rx="10" fill="#F3F1EF"/>
@@ -49,6 +53,7 @@
             <g fill="#D5CDC9"><rect x="30" y="100" width="120" height="6" rx="3"/><rect x="42" y="114" width="132" height="6" rx="3"/><rect x="42" y="128" width="96" height="6" rx="3"/><rect x="30" y="156" width="110" height="6" rx="3"/></g>
             <rect class="blink" x="42" y="140" width="124" height="9" rx="3" fill="#3FA19C" opacity=".6"/>
             <path d="M6 176 L206 176 L196 192 L16 192 Z" fill="#3A3330"/>
+            <g clip-path="url(#hDoc)"><rect class="hscan" x="18" y="40" width="176" height="36" fill="url(#hScan)"/></g>
           </g>
           <g class="chip"><rect x="26" y="204" width="160" height="26" rx="13" fill="#221D1B" stroke="#6CC3BE"/><text x="38" y="221" font-size="11.5" fill="#fff"><tspan font-weight="700">7</tspan> tests passed <tspan fill="#B9AFA9">· local</tspan></text></g>
 
@@ -75,7 +80,16 @@
 
           <g aria-label="The AI model: see inside the AI"><title>AI model via OCI Generative AI</title>
             <circle cx="474" cy="112" r="56" fill="none" stroke="#D9A441" stroke-width="1.2" stroke-dasharray="2 7" opacity=".7"/>
-            <circle cx="474" cy="112" r="44" fill="url(#gold)"/>
+            <circle cx="474" cy="112" r="74" fill="url(#hHalo)"/>
+            <g fill="none" stroke="#E8C38F" stroke-opacity=".55" stroke-width="1.1">
+              <ellipse cx="474" cy="112" rx="64" ry="20"><animateTransform attributeName="transform" type="rotate" from="0 474 112" to="360 474 112" dur="16s" repeatCount="indefinite"/></ellipse>
+              <ellipse cx="474" cy="112" rx="20" ry="62"><animateTransform attributeName="transform" type="rotate" from="360 474 112" to="0 474 112" dur="21s" repeatCount="indefinite"/></ellipse>
+            </g>
+            <circle class="horb" cx="474" cy="112" r="44" fill="url(#gold)"/>
+            <g stroke="#5A3A10" stroke-opacity=".45" stroke-width="1" fill="#5A3A10" fill-opacity=".55">
+              <line x1="452" y1="96" x2="470" y2="88"/><line x1="470" y1="88" x2="494" y2="96"/><line x1="452" y1="96" x2="458" y2="134"/><line x1="494" y1="96" x2="490" y2="134"/><line x1="458" y1="134" x2="490" y2="134"/>
+              <circle cx="452" cy="96" r="2.4"/><circle cx="470" cy="88" r="2.4"/><circle cx="494" cy="96" r="2.4"/><circle cx="458" cy="134" r="2.4"/><circle cx="490" cy="134" r="2.4"/>
+            </g>
             <text x="474" y="110" text-anchor="middle" font-size="17" font-weight="700" fill="#1F1B1A">LLM</text>
             <text x="474" y="127" text-anchor="middle" font-size="11" fill="#3A2A12">OCI Gen AI</text>
           </g>
@@ -89,6 +103,8 @@
             <text x="366" y="418" font-size="11" fill="#5E5754">Call now: 500 seats, SSO, March</text>
           </g>
           <g class="stamp" style="transform-origin:479px 456px"><rect x="430" y="444" width="98" height="24" rx="5" fill="none" stroke="#3FA19C" stroke-width="2"/><text x="479" y="461" text-anchor="middle" font-size="11.5" font-weight="700" fill="#3FA19C">LIVE ON OCI</text></g>
+        
+          <g filter="url(#hGlow)" class="hparts"><circle r="3.6" fill="#6CC3BE"><animateMotion dur="2.2s" begin="-0.0s" repeatCount="indefinite"><mpath href="#hf0"/></animateMotion></circle><circle r="2.6" fill="#6CC3BE" opacity=".7"><animateMotion dur="2.2s" begin="-1.1s" repeatCount="indefinite"><mpath href="#hf0"/></animateMotion></circle><circle r="3.6" fill="#F2C46B"><animateMotion dur="2.5s" begin="-0.4s" repeatCount="indefinite"><mpath href="#hf1"/></animateMotion></circle><circle r="2.6" fill="#F2C46B" opacity=".7"><animateMotion dur="2.5s" begin="-1.5s" repeatCount="indefinite"><mpath href="#hf1"/></animateMotion></circle><circle r="3.6" fill="#FF9A7A"><animateMotion dur="2.8000000000000003s" begin="-0.8s" repeatCount="indefinite"><mpath href="#hf2"/></animateMotion></circle><circle r="2.6" fill="#FF9A7A" opacity=".7"><animateMotion dur="2.8000000000000003s" begin="-1.9000000000000001s" repeatCount="indefinite"><mpath href="#hf2"/></animateMotion></circle><circle r="3.6" fill="#FF9A7A"><animateMotion dur="3.1s" begin="-1.2000000000000002s" repeatCount="indefinite"><mpath href="#hf3"/></animateMotion></circle><circle r="2.6" fill="#FF9A7A" opacity=".7"><animateMotion dur="3.1s" begin="-2.3000000000000003s" repeatCount="indefinite"><mpath href="#hf3"/></animateMotion></circle></g>
         </svg>
       </div>
     </div>

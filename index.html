@@ -39,12 +39,16 @@
           <defs>
             <radialGradient id="core" cx=".5" cy=".4" r=".7"><stop offset="0" stop-color="#22403E"/><stop offset="1" stop-color="#151C1B"/></radialGradient>
             <radialGradient id="gold" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#F2CB7A"/><stop offset="1" stop-color="#B9822A"/></radialGradient>
+          <linearGradient id="hScan" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#3FA19C" stop-opacity="0"/><stop offset=".5" stop-color="#5FD0C8" stop-opacity=".75"/><stop offset="1" stop-color="#3FA19C" stop-opacity="0"/></linearGradient>
+            <radialGradient id="hHalo" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#D9A441" stop-opacity=".5"/><stop offset="1" stop-color="#D9A441" stop-opacity="0"/></radialGradient>
+            <clipPath id="hDoc"><rect x="18" y="54" width="176" height="122" rx="10"/></clipPath>
+            <filter id="hGlow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="2.6"/></filter>
           </defs>
 
-          <path class="flow" d="M194 120 C 236 120, 214 196, 224 214" fill="none" stroke="#6CC3BE" stroke-width="2.4" stroke-linecap="round"/>
-          <path class="flow" d="M188 318 C 214 318, 210 274, 224 262" fill="none" stroke="#D9A441" stroke-width="2.4" stroke-linecap="round"/>
-          <path class="flow" d="M334 206 C 372 186, 398 132, 430 118" fill="none" stroke="#E8735F" stroke-width="2.4" stroke-linecap="round"/>
-          <path class="flow" d="M330 268 C 352 288, 362 300, 382 318" fill="none" stroke="#E8735F" stroke-width="2.4" stroke-linecap="round"/>
+          <path class="flow" id="hf0" d="M194 120 C 236 120, 214 196, 224 214" fill="none" stroke="#6CC3BE" stroke-width="2.4" stroke-linecap="round"/>
+          <path class="flow" id="hf1" d="M188 318 C 214 318, 210 274, 224 262" fill="none" stroke="#D9A441" stroke-width="2.4" stroke-linecap="round"/>
+          <path class="flow" id="hf2" d="M334 206 C 372 186, 398 132, 430 118" fill="none" stroke="#E8735F" stroke-width="2.4" stroke-linecap="round"/>
+          <path class="flow" id="hf3" d="M330 268 C 352 288, 362 300, 382 318" fill="none" stroke="#E8735F" stroke-width="2.4" stroke-linecap="round"/>
 
           <g class="hot" tabindex="0" role="link" data-go="#app" aria-label="Step 1: build and test on a laptop"><title>Build and test on a laptop</title>
             <rect x="18" y="54" width="176" height="122" rx="10" fill="#F3F1EF"/>
@@ -53,6 +57,7 @@
             <g fill="#D5CDC9"><rect x="30" y="100" width="120" height="6" rx="3"/><rect x="42" y="114" width="132" height="6" rx="3"/><rect x="42" y="128" width="96" height="6" rx="3"/><rect x="30" y="156" width="110" height="6" rx="3"/></g>
             <rect class="blink" x="42" y="140" width="124" height="9" rx="3" fill="#3FA19C" opacity=".6"/>
             <path d="M6 176 L206 176 L196 192 L16 192 Z" fill="#3A3330"/>
+            <g clip-path="url(#hDoc)"><rect class="hscan" x="18" y="40" width="176" height="36" fill="url(#hScan)"/></g>
           </g>
           <g class="chip"><rect x="26" y="204" width="160" height="26" rx="13" fill="#221D1B" stroke="#6CC3BE"/><text x="38" y="221" font-size="11.5" fill="#fff"><tspan font-weight="700">7</tspan> tests passed <tspan fill="#B9AFA9">· local</tspan></text></g>
 
@@ -79,7 +84,16 @@
 
           <g class="hot" tabindex="0" role="link" data-go="#app" aria-label="The AI model: see inside the AI"><title>AI model via OCI Generative AI</title>
             <circle cx="474" cy="112" r="56" fill="none" stroke="#D9A441" stroke-width="1.2" stroke-dasharray="2 7" opacity=".7"/>
-            <circle cx="474" cy="112" r="44" fill="url(#gold)"/>
+            <circle cx="474" cy="112" r="74" fill="url(#hHalo)"/>
+            <g fill="none" stroke="#E8C38F" stroke-opacity=".55" stroke-width="1.1">
+              <ellipse cx="474" cy="112" rx="64" ry="20"><animateTransform attributeName="transform" type="rotate" from="0 474 112" to="360 474 112" dur="16s" repeatCount="indefinite"/></ellipse>
+              <ellipse cx="474" cy="112" rx="20" ry="62"><animateTransform attributeName="transform" type="rotate" from="360 474 112" to="0 474 112" dur="21s" repeatCount="indefinite"/></ellipse>
+            </g>
+            <circle class="horb" cx="474" cy="112" r="44" fill="url(#gold)"/>
+            <g stroke="#5A3A10" stroke-opacity=".45" stroke-width="1" fill="#5A3A10" fill-opacity=".55">
+              <line x1="452" y1="96" x2="470" y2="88"/><line x1="470" y1="88" x2="494" y2="96"/><line x1="452" y1="96" x2="458" y2="134"/><line x1="494" y1="96" x2="490" y2="134"/><line x1="458" y1="134" x2="490" y2="134"/>
+              <circle cx="452" cy="96" r="2.4"/><circle cx="470" cy="88" r="2.4"/><circle cx="494" cy="96" r="2.4"/><circle cx="458" cy="134" r="2.4"/><circle cx="490" cy="134" r="2.4"/>
+            </g>
             <text x="474" y="110" text-anchor="middle" font-size="17" font-weight="700" fill="#1F1B1A">LLM</text>
             <text x="474" y="127" text-anchor="middle" font-size="11" fill="#3A2A12">OCI Gen AI</text>
           </g>
@@ -93,6 +107,8 @@
             <text x="366" y="418" font-size="11" fill="#5E5754">Call now: 500 seats, SSO, March</text>
           </g>
           <g class="stamp" style="transform-origin:479px 456px"><rect x="430" y="444" width="98" height="24" rx="5" fill="none" stroke="#3FA19C" stroke-width="2"/><text x="479" y="461" text-anchor="middle" font-size="11.5" font-weight="700" fill="#3FA19C">LIVE ON OCI</text></g>
+        
+          <g filter="url(#hGlow)" class="hparts"><circle r="3.6" fill="#6CC3BE"><animateMotion dur="2.2s" begin="-0.0s" repeatCount="indefinite"><mpath href="#hf0"/></animateMotion></circle><circle r="2.6" fill="#6CC3BE" opacity=".7"><animateMotion dur="2.2s" begin="-1.1s" repeatCount="indefinite"><mpath href="#hf0"/></animateMotion></circle><circle r="3.6" fill="#F2C46B"><animateMotion dur="2.5s" begin="-0.4s" repeatCount="indefinite"><mpath href="#hf1"/></animateMotion></circle><circle r="2.6" fill="#F2C46B" opacity=".7"><animateMotion dur="2.5s" begin="-1.5s" repeatCount="indefinite"><mpath href="#hf1"/></animateMotion></circle><circle r="3.6" fill="#FF9A7A"><animateMotion dur="2.8000000000000003s" begin="-0.8s" repeatCount="indefinite"><mpath href="#hf2"/></animateMotion></circle><circle r="2.6" fill="#FF9A7A" opacity=".7"><animateMotion dur="2.8000000000000003s" begin="-1.9000000000000001s" repeatCount="indefinite"><mpath href="#hf2"/></animateMotion></circle><circle r="3.6" fill="#FF9A7A"><animateMotion dur="3.1s" begin="-1.2000000000000002s" repeatCount="indefinite"><mpath href="#hf3"/></animateMotion></circle><circle r="2.6" fill="#FF9A7A" opacity=".7"><animateMotion dur="3.1s" begin="-2.3000000000000003s" repeatCount="indefinite"><mpath href="#hf3"/></animateMotion></circle></g>
         </svg>
       </div>
     </div>
@@ -122,6 +138,18 @@
         <div class="gl"><span class="d"></span><b>Tom, Contoso</b><small>Student · university project</small><em>Low priority</em></div>
         <div class="lockb"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6CC3BE" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Signed-in members only</div>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="sysband" id="inside">
+  <div class="wrap">
+    <span class="eyebrow">Inside the agent</span>
+    <h2>One request, end to end on OCI</h2>
+    <p class="sub">Click any block to see what it does in this deployment. Dots show live data moving; red is a stranger being turned away.</p>
+    <div class="sysgrid">
+      <div class="panel sysp"><svg id="sys" viewBox="0 0 760 420" role="img" aria-label="System map: a signed request passes OCI IAM into the hosted application, where the agent, rules and LLM client run; the LLM client calls OCI Generative AI; images come from OCI Registry; logs and metrics go to OCI Logging and Monitoring; an unsigned request is blocked at OCI IAM."></svg></div>
+      <div class="det" id="det" aria-live="polite"></div>
     </div>
   </div>
 </section>
@@ -187,6 +215,37 @@ const COL={ok:'#3FA19C',part:'#D9A441',next:'#5A514D'};
  document.getElementById('bars').innerHTML=R.map(([n,v,c])=>`<div class="br ${c}"><span class="bn">${n}</span><span class="bt"><span class="bf" style="--w:${v/max*100}%"></span></span><span class="bv">${v} s</span></div>`).join('');}
 {const T=[['1','call recorded','OCI Monitoring, number of calls'],['15 s','processing time','matches the agent’s own 15.0 s'],['1','active replica','steady, as configured'],['≈0','CPU in use','the agent mostly waits on the AI model'],['2 / 2','unsigned calls blocked','rejected before reaching the agent'],['0.7 s','health check','signed call from the laptop']];
  document.getElementById('tiles').innerHTML=T.map(([b,l,s])=>`<div class="tile"><b>${b}</b><span>${esc(l)}</span><small>${esc(s)}</small></div>`).join('');}
+{
+const N=[
+ {k:'reg',x:20,y:16,w:200,h:56,t:'OCI Registry',s:'images v0.1.0 · v0.2.0',c:'#D9A441',tag:'Delivery',d:['Private container repository in the compartment','v0.1.0 (rules only) and v0.2.0 (rules + AI) stored side by side','The hosted app pulls the image it is told to run']},
+ {k:'log',x:540,y:16,w:200,h:56,t:'Logging + Monitoring',s:'calls · time · replicas · CPU',c:'#6CC3BE',tag:'Observability',d:['Platform log switched on at creation, kept 30 days','Metrics recorded with no code: 1 call, 15 s, 1 replica','CPU near zero: the agent mostly waits on the model']},
+ {k:'you',x:20,y:196,w:140,h:60,t:'Sales app',s:'signed request',c:'#6CC3BE',tag:'Caller',d:['Every request is signed with an OCI identity','In the demo: a laptop script using an OCI session','Sends leads to POST /analyze']},
+ {k:'bad',x:20,y:300,w:140,h:56,t:'Stranger',s:'no identity',c:'#E8735F',tag:'Blocked',d:['Same address, no signature','Rejected by OCI before reaching the agent','Answer: authentication not provided (404)']},
+ {k:'iam',x:188,y:178,w:74,h:196,t:'OCI IAM',s:'gate',c:'#3FA19C',tag:'Security',d:['Checks the request signature on every call','Passes valid calls in and strips the credentials','The agent never sees a password or token']},
+ {k:'agent',x:312,y:136,w:258,h:50,t:'Agent  ·  FastAPI',s:'v0.2.0 on port 8080',c:'#EFEAE6',tag:'Runtime',d:['Container image built from Oracle Linux 9','Read-only file system, runs as a non-root user','Health, ready, analyze and whoami endpoints']},
+ {k:'rules',x:312,y:200,w:258,h:50,t:'Rules',s:'clean each CRM record',c:'#EFEAE6',tag:'Plain code',d:['Missing IDs, bad emails, unknown stages','Normalises stages such as "Sales Qualified" to sql','Predictable: the same input gives the same output']},
+ {k:'llmc',x:312,y:264,w:258,h:50,t:'LLM client',s:'app identity · no keys',c:'#E8735F',tag:'AI call',d:['Builds a prompt from each lead and its notes','Signs with the hosted app’s own OCI identity','If the model fails, rules still answer']},
+ {k:'scale',x:312,y:332,w:258,h:50,t:'Autoscaler',s:'concurrent requests · 4',c:'#D9A441',tag:'Scaling',d:['Adds replicas when one copy has more than 4 requests in flight','Set to 1 replica for this test; load test is next','Scales on requests, not CPU, because the agent waits on the model']},
+ {k:'llm',x:612,y:196,w:136,h:72,t:'OCI Gen AI',s:'large language model',c:'#D9A441',tag:'AI model',d:['Pre-trained deep-learning model, used at run time','Reads notes, returns intent, priority, next step','Called through OCI Generative AI in Hyderabad']},
+ {k:'store',x:612,y:324,w:136,h:58,t:'Storage',s:'off in this app',c:'#8F8580',tag:'Optional',d:['File storage, PostgreSQL, Cache or Autonomous DB','Must be chosen when the app is created','Test with a second app is next']}];
+const E=[['you','iam','M160 226 L188 226','#6CC3BE'],['bad','iam','M160 328 L170 328','#E8735F',1],['iam','agent','M262 226 C 286 226, 288 161, 312 161','#6CC3BE'],['agent','rules','M441 186 L441 200','#EFEAE6'],['rules','llmc','M441 250 L441 264','#EFEAE6'],['llmc','llm','M570 289 C 592 289, 590 232, 612 232','#E8735F'],['reg','agent','M120 72 C 130 104, 380 100, 400 136','#D9A441'],['agent','log','M540 136 C 570 110, 630 100, 640 72','#6CC3BE'],['store','scale','M612 353 L570 353','#8F8580',2]];
+const sys=document.getElementById('sys'),det=document.getElementById('det');
+let h='<defs><filter id="sg" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="2.4"/></filter></defs>';
+h+='<rect x="292" y="110" width="298" height="290" rx="18" fill="rgba(63,161,156,.06)" stroke="#3FA19C" stroke-dasharray="6 6" stroke-opacity=".6"/><text x="441" y="396" text-anchor="middle" font-size="11.5" fill="#6CC3BE" letter-spacing="1.5">HOSTED APPLICATION · OCI</text>';
+E.forEach(([a,b,d,c,f],i)=>{h+=`<path id="se${i}" d="${d}" fill="none" stroke="${c}" stroke-opacity="${f===2?.35:.55}" stroke-width="1.8" stroke-dasharray="${f===2?'3 6':'4 8'}" class="${f===2?'':'flow'}"/>`;
+ if(f!==2)h+=`<g filter="url(#sg)"><circle r="3.4" fill="${c}"><animateMotion dur="${1.8+i*.15}s" begin="-${i*.25}s" repeatCount="indefinite"${f?' keyPoints="0;1" keyTimes="0;1"':''}><mpath href="#se${i}"/></animateMotion></circle></g>`});
+
+N.forEach(n=>{const cx=n.x+n.w/2,cy=n.y+n.h/2,tall=n.h>120;
+ h+=`<g class="sn" tabindex="0" role="button" data-k="${n.k}" aria-label="${esc(n.t)}: ${esc(n.s)}"><rect x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="12" fill="${n.k==='iam'?'#16302E':'#221D1B'}" stroke="${n.c}" stroke-opacity=".8"/>`+
+ (tall?`<path d="M${cx} ${n.y+48}l18 7v16c0 14-8 22-18 27-10-5-18-13-18-27V${n.y+55}z" fill="#3FA19C" opacity=".9"/><text x="${cx}" y="${n.y+130}" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">${esc(n.t)}</text><text x="${cx}" y="${n.y+148}" text-anchor="middle" font-size="11" fill="#B9AFA9">${esc(n.s)}</text>`
+ :`<text x="${cx}" y="${cy-4}" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">${esc(n.t)}</text><text x="${cx}" y="${cy+14}" text-anchor="middle" font-size="11" fill="#B9AFA9">${esc(n.s)}</text>`)+'</g>'});
+h+='<g class="xmark"><circle cx="176" cy="328" r="11" fill="#3A1A14" stroke="#E8735F"/><path d="M171 323l10 10M181 323l-10 10" stroke="#E8735F" stroke-width="2.4" stroke-linecap="round"/></g>';
+sys.innerHTML=h;
+const show=k=>{const n=N.find(x=>x.k===k);sys.querySelectorAll('.sn').forEach(g=>g.classList.toggle('on',g.dataset.k===k));
+ det.innerHTML=`<span class="tag" style="color:${n.c};background:${n.c}22">${esc(n.tag)}</span><h3>${esc(n.t)}</h3><p class="ds">${esc(n.s)}</p><ul>${n.d.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p class="hint2">Click another block on the map.</p>`};
+sys.querySelectorAll('.sn').forEach(g=>{g.addEventListener('click',()=>show(g.dataset.k));g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show(g.dataset.k)}})});
+show('iam');
+}
 document.querySelectorAll('.art .hot').forEach(g=>{const go=()=>{location.href='/login.html'};g.addEventListener('click',go);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
 if(window.AOAuth&&AOAuth.session()){const n=document.getElementById('navCta');n.textContent='Open the app';n.href='/app/';}
 }
