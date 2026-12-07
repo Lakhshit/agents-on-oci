@@ -19,11 +19,97 @@
     </div>
   </header>
 
-  <section class="intro">
+  <section class="hero" style="padding-top:20px;padding-bottom:50px">
     <div class="wrap">
-      <span class="eyebrow">Lead triage agent</span>
-      <h1>Which lead should sales call <em class="tl">first?</em></h1>
-      <p class="lead">Pick leads, send them through OCI and watch the request travel: OCI sign-in, the hosted agent, the rules, the AI model, and back.</p>
+      <div>
+        <span class="eyebrow">Lead triage agent</span>
+        <h1>Which lead should sales call <em class="tl">first?</em></h1>
+        <p class="lead">Pick leads, send them through OCI and watch the request travel: OCI sign-in, the hosted agent, the rules, the AI model, and back.</p>
+        <div class="actions"><a class="btn primary" href="#win">Start the demo <span aria-hidden="true">→</span></a></div>
+        <ul class="ticks">
+          <li>Live on OCI Hosted Applications, Hyderabad</li>
+          <li>Every call checked by OCI IAM; strangers blocked</li>
+          <li>The AI model reads sales notes; rules clean the data</li>
+        </ul>
+      </div>
+<div class="art" aria-label="Illustration: code on a laptop is packaged into a container, stored in the OCI registry and run as a hosted app behind OCI sign-in; the app calls an AI model and returns a lead recommendation">
+        <svg viewBox="0 0 560 470" role="img" style="font-family:Calibri,'Segoe UI',system-ui,Arial,sans-serif">
+          <title>The agent's path from laptop to production on OCI</title>
+          <defs>
+            <radialGradient id="core" cx=".5" cy=".4" r=".7"><stop offset="0" stop-color="#22403E"/><stop offset="1" stop-color="#151C1B"/></radialGradient>
+            <radialGradient id="gold" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#F2CB7A"/><stop offset="1" stop-color="#B9822A"/></radialGradient>
+          <linearGradient id="hScan" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#3FA19C" stop-opacity="0"/><stop offset=".5" stop-color="#5FD0C8" stop-opacity=".75"/><stop offset="1" stop-color="#3FA19C" stop-opacity="0"/></linearGradient>
+            <radialGradient id="hHalo" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#D9A441" stop-opacity=".5"/><stop offset="1" stop-color="#D9A441" stop-opacity="0"/></radialGradient>
+            <clipPath id="hDoc"><rect x="18" y="54" width="176" height="122" rx="10"/></clipPath>
+            <filter id="hGlow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="2.6"/></filter>
+          </defs>
+
+          <path class="flow" id="hf0" d="M194 120 C 236 120, 214 196, 224 214" fill="none" stroke="#6CC3BE" stroke-width="2.4" stroke-linecap="round"/>
+          <path class="flow" id="hf1" d="M188 318 C 214 318, 210 274, 224 262" fill="none" stroke="#D9A441" stroke-width="2.4" stroke-linecap="round"/>
+          <path class="flow" id="hf2" d="M334 206 C 372 186, 398 132, 430 118" fill="none" stroke="#E8735F" stroke-width="2.4" stroke-linecap="round"/>
+          <path class="flow" id="hf3" d="M330 268 C 352 288, 362 300, 382 318" fill="none" stroke="#E8735F" stroke-width="2.4" stroke-linecap="round"/>
+
+          <g class="hot" tabindex="0" role="link" data-go="#win" aria-label="Step 1: build and test on a laptop"><title>Build and test on a laptop</title>
+            <rect x="18" y="54" width="176" height="122" rx="10" fill="#F3F1EF"/>
+            <circle cx="32" cy="66" r="4" fill="#E8735F"/><circle cx="44" cy="66" r="4" fill="#D9A441"/><circle cx="56" cy="66" r="4" fill="#6CC3BE"/>
+            <text x="30" y="90" font-size="12" font-weight="700" fill="#1F1B1A">agent.py</text>
+            <g fill="#D5CDC9"><rect x="30" y="100" width="120" height="6" rx="3"/><rect x="42" y="114" width="132" height="6" rx="3"/><rect x="42" y="128" width="96" height="6" rx="3"/><rect x="30" y="156" width="110" height="6" rx="3"/></g>
+            <rect class="blink" x="42" y="140" width="124" height="9" rx="3" fill="#3FA19C" opacity=".6"/>
+            <path d="M6 176 L206 176 L196 192 L16 192 Z" fill="#3A3330"/>
+            <g clip-path="url(#hDoc)"><rect class="hscan" x="18" y="40" width="176" height="36" fill="url(#hScan)"/></g>
+          </g>
+          <g class="chip"><rect x="26" y="204" width="160" height="26" rx="13" fill="#221D1B" stroke="#6CC3BE"/><text x="38" y="221" font-size="11.5" fill="#fff"><tspan font-weight="700">7</tspan> tests passed <tspan fill="#B9AFA9">· local</tspan></text></g>
+
+          <g class="hot" tabindex="0" role="link" data-go="#win" aria-label="Step 2 and 3: packaged as a container and stored in the OCI registry"><title>Packaged as a container, stored in OCI Registry</title>
+            <path d="M36 300 L66 280 L188 280 L158 300 Z" fill="#3A3330" stroke="#D9A441"/>
+            <path d="M158 300 L188 280 L188 356 L158 376 Z" fill="#221D1B" stroke="#D9A441"/>
+            <rect x="36" y="300" width="122" height="76" fill="#2C2624" stroke="#D9A441"/>
+            <g stroke="#3A3330" stroke-width="2"><line x1="60" y1="304" x2="60" y2="372"/><line x1="134" y1="304" x2="134" y2="372"/></g>
+            <text x="97" y="334" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">agent : 0.2.0</text>
+            <text x="97" y="354" text-anchor="middle" font-size="11" fill="#B9AFA9">OCI Registry</text>
+          </g>
+          <g class="chip c3"><rect x="34" y="398" width="176" height="26" rx="13" fill="#221D1B" stroke="#D9A441"/><text x="46" y="415" font-size="11.5" fill="#fff">health <tspan font-weight="700">200 OK</tspan> <tspan fill="#B9AFA9">· 0.7 s</tspan></text></g>
+
+          <circle class="pulse" cx="280" cy="236" r="84" fill="#3FA19C" opacity=".3"/>
+          <circle class="spin" cx="280" cy="236" r="96" fill="none" stroke="#3FA19C" stroke-width="1.5" stroke-dasharray="3 9" opacity=".7"/>
+          <circle class="spin2" cx="280" cy="236" r="78" fill="none" stroke="#6CC3BE" stroke-width="1.2" stroke-dasharray="20 14" opacity=".5"/>
+          <g class="hot" tabindex="0" role="link" data-go="#win" aria-label="Step 4: run as an OCI hosted app"><title>Runs as an OCI Hosted Application</title>
+            <circle cx="280" cy="236" r="62" fill="url(#core)" stroke="#3FA19C" stroke-width="2"/>
+            <text x="280" y="232" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">Hosted App</text>
+            <text x="280" y="251" text-anchor="middle" font-size="11" fill="#B9AFA9">OCI · Hyderabad</text>
+          </g>
+          <g><path d="M280 92 L302 100 L302 120 C302 134 292 142 280 146 C268 142 258 134 258 120 L258 100 Z" fill="#3FA19C" stroke="#151C1B" stroke-width="2"/><text x="280" y="125" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">IAM</text></g>
+          <g class="chip c2"><rect x="206" y="40" width="148" height="26" rx="13" fill="#221D1B" stroke="#E8735F"/><text x="218" y="57" font-size="11.5" fill="#fff">no sign-in <tspan fill="#E8735F" font-weight="700">✕ blocked</tspan></text></g>
+
+          <g class="hot" tabindex="0" role="link" data-go="#win" aria-label="The AI model: see inside the AI"><title>AI model via OCI Generative AI</title>
+            <circle cx="474" cy="112" r="56" fill="none" stroke="#D9A441" stroke-width="1.2" stroke-dasharray="2 7" opacity=".7"/>
+            <circle cx="474" cy="112" r="74" fill="url(#hHalo)"/>
+            <g fill="none" stroke="#E8C38F" stroke-opacity=".55" stroke-width="1.1">
+              <ellipse cx="474" cy="112" rx="64" ry="20"><animateTransform attributeName="transform" type="rotate" from="0 474 112" to="360 474 112" dur="16s" repeatCount="indefinite"/></ellipse>
+              <ellipse cx="474" cy="112" rx="20" ry="62"><animateTransform attributeName="transform" type="rotate" from="360 474 112" to="0 474 112" dur="21s" repeatCount="indefinite"/></ellipse>
+            </g>
+            <circle class="horb" cx="474" cy="112" r="44" fill="url(#gold)"/>
+            <g stroke="#5A3A10" stroke-opacity=".45" stroke-width="1" fill="#5A3A10" fill-opacity=".55">
+              <line x1="452" y1="96" x2="470" y2="88"/><line x1="470" y1="88" x2="494" y2="96"/><line x1="452" y1="96" x2="458" y2="134"/><line x1="494" y1="96" x2="490" y2="134"/><line x1="458" y1="134" x2="490" y2="134"/>
+              <circle cx="452" cy="96" r="2.4"/><circle cx="470" cy="88" r="2.4"/><circle cx="494" cy="96" r="2.4"/><circle cx="458" cy="134" r="2.4"/><circle cx="490" cy="134" r="2.4"/>
+            </g>
+            <text x="474" y="110" text-anchor="middle" font-size="17" font-weight="700" fill="#1F1B1A">LLM</text>
+            <text x="474" y="127" text-anchor="middle" font-size="11" fill="#3A2A12">OCI Gen AI</text>
+          </g>
+
+          <g class="hot" tabindex="0" role="link" data-go="#win" aria-label="Result: see the proof"><title>Live result: the AI flags Priya as high priority</title>
+            <rect x="352" y="318" width="194" height="124" rx="14" fill="#F3F1EF"/>
+            <text x="366" y="342" font-size="12" font-weight="700" fill="#1F1B1A">Lead · Priya, Northwind</text>
+            <text x="366" y="364" font-size="10.5" fill="#5E5754">Rules</text><text x="452" y="364" font-size="10.5" fill="#5E5754">AI model</text>
+            <rect x="366" y="370" width="78" height="24" rx="6" fill="#E6E1DE"/><text x="405" y="386" text-anchor="middle" font-size="11.5" fill="#3A3330">Nurture</text>
+            <rect class="rowfill" x="452" y="370" width="82" height="24" rx="6" fill="#C74634"/><text x="493" y="386" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff">High</text>
+            <text x="366" y="418" font-size="11" fill="#5E5754">Call now: 500 seats, SSO, March</text>
+          </g>
+          <g class="stamp" style="transform-origin:479px 456px"><rect x="430" y="444" width="98" height="24" rx="5" fill="none" stroke="#3FA19C" stroke-width="2"/><text x="479" y="461" text-anchor="middle" font-size="11.5" font-weight="700" fill="#3FA19C">LIVE ON OCI</text></g>
+        
+          <g filter="url(#hGlow)" class="hparts"><circle r="3.6" fill="#6CC3BE"><animateMotion dur="2.2s" begin="-0.0s" repeatCount="indefinite"><mpath href="#hf0"/></animateMotion></circle><circle r="2.6" fill="#6CC3BE" opacity=".7"><animateMotion dur="2.2s" begin="-1.1s" repeatCount="indefinite"><mpath href="#hf0"/></animateMotion></circle><circle r="3.6" fill="#F2C46B"><animateMotion dur="2.5s" begin="-0.4s" repeatCount="indefinite"><mpath href="#hf1"/></animateMotion></circle><circle r="2.6" fill="#F2C46B" opacity=".7"><animateMotion dur="2.5s" begin="-1.5s" repeatCount="indefinite"><mpath href="#hf1"/></animateMotion></circle><circle r="3.6" fill="#FF9A7A"><animateMotion dur="2.8000000000000003s" begin="-0.8s" repeatCount="indefinite"><mpath href="#hf2"/></animateMotion></circle><circle r="2.6" fill="#FF9A7A" opacity=".7"><animateMotion dur="2.8000000000000003s" begin="-1.9000000000000001s" repeatCount="indefinite"><mpath href="#hf2"/></animateMotion></circle><circle r="3.6" fill="#FF9A7A"><animateMotion dur="3.1s" begin="-1.2000000000000002s" repeatCount="indefinite"><mpath href="#hf3"/></animateMotion></circle><circle r="2.6" fill="#FF9A7A" opacity=".7"><animateMotion dur="3.1s" begin="-2.3000000000000003s" repeatCount="indefinite"><mpath href="#hf3"/></animateMotion></circle></g>
+        </svg>
+      </div>
     </div>
   </section>
 </div>
@@ -86,6 +172,7 @@ document.getElementById('who').textContent='Signed in as '+s.name;
 document.getElementById("signout").addEventListener("click",()=>{AOAuth.signOut();location.replace('/login.html?out=1')});
 AOAuth.decryptText('/files/app.enc').then(txt=>{const L=JSON.parse(txt).leads;start(L)}).catch(()=>{AOAuth.signOut();location.replace('/login.html?expired=1')});
 }
+document.querySelectorAll('.art .hot').forEach(g=>{const go=()=>document.getElementById('win').scrollIntoView({behavior:'smooth'});g.addEventListener('click',go);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
 function start(L){
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ACT={nurture_campaign:'Nurture campaign',route_to_sales:'Route to sales',upsell_campaign:'Upsell campaign'};
