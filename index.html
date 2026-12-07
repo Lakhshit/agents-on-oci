@@ -3,230 +3,132 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Agents on OCI by Lakhshit | From prototype to production, safely</title>
-<meta name="description" content="A hands-on proof: an AI agent taken from laptop to production on OCI Enterprise AI Hosted Applications, with sign-in, versioning, logging and an AI model, plus the blockers teams hit on the way.">
+<title>Agents on OCI by Lakhshit | Lead triage agent</title>
+<meta name="description" content="A lead triage agent running on OCI Enterprise AI Hosted Applications: rules clean the data, an AI model reads sales notes and recommends who to call first.">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/site.css">
-<link rel="stylesheet" href="/assets/agents.css">
+<link rel="stylesheet" href="/assets/app.css">
 </head>
 <body>
 <div class="bg">
   <header class="top">
     <div class="wrap">
       <a class="brand" href="/"><span class="mk tl">AO</span><span><b>Agents on OCI</b><small>by Lakhshit</small></span></a>
-      <nav class="links">
-        <a href="#ai">Inside the AI</a><a href="#stuck">Blockers</a>
-        <a class="btn primary small" href="#road">The plan</a>
-      </nav>
+      <span class="live"><i></i>Agent v0.2.0 · OCI Hyderabad</span>
     </div>
   </header>
 
-  <section class="hero" style="padding-top:30px">
+  <section class="intro">
     <div class="wrap">
-      <div>
-        <span class="eyebrow">Platform × Enterprise AI</span>
-        <h1>From agent prototype to production, <em class="tl">safely.</em></h1>
-        <p class="lead">Building an AI agent is the easy part; running it safely is where teams get stuck. So I took a real AI agent all the way from a laptop to production on OCI Enterprise AI, and wrote down everything that got in the way.</p>
-        <div class="actions">
-          <a class="btn primary" href="#proof">See the proof <span aria-hidden="true">→</span></a>
-          <a class="btn ghost" href="#journey">How it was built</a>
-        </div>
-        <ul class="ticks">
-          <li>Live on OCI Hosted Applications, run by the platform</li>
-          <li>OCI sign-in on every call; no passwords or keys inside the agent</li>
-          <li>Two versions rolled out, rollback in one click</li>
-          <li>An AI model reads sales notes and says who to call first</li>
-        </ul>
-      </div>
-
-      <div class="art" aria-label="Illustration: code on a laptop is packaged into a container, stored in the OCI registry and run as a hosted app behind OCI sign-in; the app calls an AI model and returns a lead recommendation">
-        <svg viewBox="0 0 560 470" role="img" style="font-family:Calibri,'Segoe UI',system-ui,Arial,sans-serif">
-          <title>The agent's path from laptop to production on OCI</title>
-          <defs>
-            <radialGradient id="core" cx=".5" cy=".4" r=".7"><stop offset="0" stop-color="#22403E"/><stop offset="1" stop-color="#151C1B"/></radialGradient>
-            <radialGradient id="gold" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#F2CB7A"/><stop offset="1" stop-color="#B9822A"/></radialGradient>
-          </defs>
-
-          <path class="flow" d="M194 120 C 236 120, 214 196, 224 214" fill="none" stroke="#6CC3BE" stroke-width="2.4" stroke-linecap="round"/>
-          <path class="flow" d="M188 318 C 214 318, 210 274, 224 262" fill="none" stroke="#D9A441" stroke-width="2.4" stroke-linecap="round"/>
-          <path class="flow" d="M334 206 C 372 186, 398 132, 430 118" fill="none" stroke="#E8735F" stroke-width="2.4" stroke-linecap="round"/>
-          <path class="flow" d="M330 268 C 352 288, 362 300, 382 318" fill="none" stroke="#E8735F" stroke-width="2.4" stroke-linecap="round"/>
-
-          <g class="hot" tabindex="0" role="link" data-go="#journey" aria-label="Step 1: build and test on a laptop"><title>Build and test on a laptop</title>
-            <rect x="18" y="54" width="176" height="122" rx="10" fill="#F3F1EF"/>
-            <circle cx="32" cy="66" r="4" fill="#E8735F"/><circle cx="44" cy="66" r="4" fill="#D9A441"/><circle cx="56" cy="66" r="4" fill="#6CC3BE"/>
-            <text x="30" y="90" font-size="12" font-weight="700" fill="#1F1B1A">agent.py</text>
-            <g fill="#D5CDC9"><rect x="30" y="100" width="120" height="6" rx="3"/><rect x="42" y="114" width="132" height="6" rx="3"/><rect x="42" y="128" width="96" height="6" rx="3"/><rect x="30" y="156" width="110" height="6" rx="3"/></g>
-            <rect class="blink" x="42" y="140" width="124" height="9" rx="3" fill="#3FA19C" opacity=".6"/>
-            <path d="M6 176 L206 176 L196 192 L16 192 Z" fill="#3A3330"/>
-          </g>
-          <g class="chip"><rect x="26" y="204" width="160" height="26" rx="13" fill="#221D1B" stroke="#6CC3BE"/><text x="38" y="221" font-size="11.5" fill="#fff"><tspan font-weight="700">7</tspan> tests passed <tspan fill="#B9AFA9">· local</tspan></text></g>
-
-          <g class="hot" tabindex="0" role="link" data-go="#journey" aria-label="Step 2 and 3: packaged as a container and stored in the OCI registry"><title>Packaged as a container, stored in OCI Registry</title>
-            <path d="M36 300 L66 280 L188 280 L158 300 Z" fill="#3A3330" stroke="#D9A441"/>
-            <path d="M158 300 L188 280 L188 356 L158 376 Z" fill="#221D1B" stroke="#D9A441"/>
-            <rect x="36" y="300" width="122" height="76" fill="#2C2624" stroke="#D9A441"/>
-            <g stroke="#3A3330" stroke-width="2"><line x1="60" y1="304" x2="60" y2="372"/><line x1="134" y1="304" x2="134" y2="372"/></g>
-            <text x="97" y="334" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">agent : 0.2.0</text>
-            <text x="97" y="354" text-anchor="middle" font-size="11" fill="#B9AFA9">OCI Registry</text>
-          </g>
-          <g class="chip c3"><rect x="34" y="398" width="176" height="26" rx="13" fill="#221D1B" stroke="#D9A441"/><text x="46" y="415" font-size="11.5" fill="#fff">health <tspan font-weight="700">200 OK</tspan> <tspan fill="#B9AFA9">· 0.7 s</tspan></text></g>
-
-          <circle class="pulse" cx="280" cy="236" r="84" fill="#3FA19C" opacity=".3"/>
-          <circle class="spin" cx="280" cy="236" r="96" fill="none" stroke="#3FA19C" stroke-width="1.5" stroke-dasharray="3 9" opacity=".7"/>
-          <circle class="spin2" cx="280" cy="236" r="78" fill="none" stroke="#6CC3BE" stroke-width="1.2" stroke-dasharray="20 14" opacity=".5"/>
-          <g class="hot" tabindex="0" role="link" data-go="#ask" aria-label="Step 4: run as an OCI hosted app"><title>Runs as an OCI Hosted Application</title>
-            <circle cx="280" cy="236" r="62" fill="url(#core)" stroke="#3FA19C" stroke-width="2"/>
-            <text x="280" y="232" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">Hosted App</text>
-            <text x="280" y="251" text-anchor="middle" font-size="11" fill="#B9AFA9">OCI · Hyderabad</text>
-          </g>
-          <g><path d="M280 92 L302 100 L302 120 C302 134 292 142 280 146 C268 142 258 134 258 120 L258 100 Z" fill="#3FA19C" stroke="#151C1B" stroke-width="2"/><text x="280" y="125" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">IAM</text></g>
-          <g class="chip c2"><rect x="206" y="40" width="148" height="26" rx="13" fill="#221D1B" stroke="#E8735F"/><text x="218" y="57" font-size="11.5" fill="#fff">no sign-in <tspan fill="#E8735F" font-weight="700">✕ blocked</tspan></text></g>
-
-          <g class="hot" tabindex="0" role="link" data-go="#ai" aria-label="The AI model: see inside the AI"><title>AI model via OCI Generative AI</title>
-            <circle cx="474" cy="112" r="56" fill="none" stroke="#D9A441" stroke-width="1.2" stroke-dasharray="2 7" opacity=".7"/>
-            <circle cx="474" cy="112" r="44" fill="url(#gold)"/>
-            <text x="474" y="110" text-anchor="middle" font-size="17" font-weight="700" fill="#1F1B1A">LLM</text>
-            <text x="474" y="127" text-anchor="middle" font-size="11" fill="#3A2A12">OCI Gen AI</text>
-          </g>
-
-          <g class="hot" tabindex="0" role="link" data-go="#proof" aria-label="Result: see the proof"><title>Live result: the AI flags Priya as high priority</title>
-            <rect x="352" y="318" width="194" height="124" rx="14" fill="#F3F1EF"/>
-            <text x="366" y="342" font-size="12" font-weight="700" fill="#1F1B1A">Lead · Priya, Northwind</text>
-            <text x="366" y="364" font-size="10.5" fill="#5E5754">Rules</text><text x="452" y="364" font-size="10.5" fill="#5E5754">AI model</text>
-            <rect x="366" y="370" width="78" height="24" rx="6" fill="#E6E1DE"/><text x="405" y="386" text-anchor="middle" font-size="11.5" fill="#3A3330">Nurture</text>
-            <rect class="rowfill" x="452" y="370" width="82" height="24" rx="6" fill="#C74634"/><text x="493" y="386" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fff">High</text>
-            <text x="366" y="418" font-size="11" fill="#5E5754">Call now: 500 seats, SSO, March</text>
-          </g>
-          <g class="stamp" style="transform-origin:479px 456px"><rect x="430" y="444" width="98" height="24" rx="5" fill="none" stroke="#3FA19C" stroke-width="2"/><text x="479" y="461" text-anchor="middle" font-size="11.5" font-weight="700" fill="#3FA19C">LIVE ON OCI</text></g>
-        </svg>
-      </div>
+      <span class="eyebrow">Lead triage agent</span>
+      <h1>Which lead should sales call <em class="tl">first?</em></h1>
+      <p class="lead">An AI agent running in production on OCI Enterprise AI. Simple rules clean each CRM record; an AI model reads the sales notes and recommends the next step. Pick leads and run it.</p>
     </div>
   </section>
 
-  <div class="stats"><div class="wrap">
-    <div class="stat"><b>1</b><span>AI agent live in production</span></div>
-    <div class="stat"><b>2</b><span>versions rolled out, one-click rollback</span></div>
-    <div class="stat"><b>0</b><span>keys or passwords inside the agent</span></div>
-    <div class="stat"><b>15</b><span>real blockers on the way there</span></div>
-  </div></div>
+  <section class="appsec">
+    <div class="wrap">
+      <div class="app" id="app">
+        <div class="bar">
+          <span class="dots"><i></i><i></i><i></i></span>
+          <span class="url" id="url">POST /analyze</span>
+          <label class="sw" title="Send the request with or without an OCI identity">
+            <input type="checkbox" id="signed" checked>
+            <span class="knob"></span><span id="swl">Signed with OCI identity</span>
+          </label>
+        </div>
+
+        <div class="cols">
+          <div class="pane left">
+            <div class="ph"><h2>Leads</h2><button class="lnk" id="all" type="button">Select all</button></div>
+            <div id="list" class="list"></div>
+            <button class="btn primary run" id="run" type="button">Analyze selected leads <span aria-hidden="true">→</span></button>
+            <p class="small">Sample leads written for this demo.</p>
+          </div>
+
+          <div class="pane right">
+            <div class="ph"><h2>Agent response</h2><span class="status" id="status">Ready</span></div>
+            <div id="out" class="resp">
+              <div class="empty">
+                <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#6CC3BE" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>
+                <p>Select leads on the left and run the agent.<br>Each answer shows what the rules said and what the AI recommends.</p>
+              </div>
+            </div>
+            <div class="meta" id="meta"></div>
+          </div>
+        </div>
+      </div>
+      <p class="note">Replay of real responses recorded from the live agent on OCI on 7 December 2026 (20.9 s for four leads; replay is shortened). The live agent accepts only requests signed with an OCI identity.</p>
+    </div>
+  </section>
+
+  <section class="how">
+    <div class="wrap"><div class="strip">
+      <div><b>Runs on</b><span>OCI Enterprise AI Hosted Applications</span></div>
+      <div><b>Sign-in</b><span>OCI IAM on every call; unsigned calls blocked</span></div>
+      <div><b>AI model</b><span>Large language model via OCI Generative AI</span></div>
+      <div><b>Secrets in the agent</b><span>None: the app's own identity calls the model</span></div>
+    </div></div>
+  </section>
 </div>
-
-<section id="ask">
-  <div class="wrap">
-    <span class="eyebrow">The ask</span>
-    <h2>Six things a managed path must give every team</h2>
-    <p class="sub">Our VP's challenge to the platform team: offer a managed path from prototype to production, so product teams can focus on building useful agents. I tested each part on the real service.</p>
-    <div class="quote"><p>"Building an agent is the easy part. Running it is where teams get stuck."</p><small>From Oracle's blog on OCI Enterprise AI Hosted Applications and Sandbox</small></div>
-    <div class="grid g3" id="six" style="margin-top:30px"></div>
-  </div>
-</section>
-
-<section id="journey" class="alt">
-  <div class="wrap">
-    <span class="eyebrow">How it was built</span>
-    <h2>Five stops from laptop to production</h2>
-    <p class="sub">The same five stops any product team would make. Each one is something the platform team can make easier.</p>
-    <div class="steps" id="steps"></div>
-  </div>
-</section>
-
-<section id="proof">
-  <div class="wrap">
-    <span class="eyebrow">Proof</span>
-    <h2>The AI finds what simple rules miss</h2>
-    <p class="sub">Four sample leads with free-text notes from sales reps, sent to the live agent on OCI. Rules clean the data; the AI model reads the notes and recommends the next step. Four leads in about 21 seconds.</p>
-    <div class="leads" id="leads"></div>
-    <div class="calls">
-      <div class="call"><code>health check, signed</code><b>200 OK in 0.7 s</b><p>The agent answers from OCI's Hyderabad region.</p></div>
-      <div class="call"><code>same call, no sign-in</code><b>Blocked at the door</b><p>"Authentication not provided." The request never reaches the agent.</p></div>
-      <div class="call"><code>whoami, signed</code><b>No credentials passed on</b><p>OCI checks who is calling, then strips the credentials. Version 0.2.0 serving.</p></div>
-    </div>
-    <p class="cap">Leads and names are sample data written for this test. Results are the agent's real output on OCI.</p>
-  </div>
-</section>
-
-<section id="ai" class="alt">
-  <div class="wrap method">
-    <div>
-      <span class="eyebrow">Inside the AI</span>
-      <h2>A deep-learning model, used safely at run time</h2>
-      <p class="sub">The agent does not train a model. Like most production agents, it calls a large language model that was already trained and wraps business rules around it. Running that safely is the hard part.</p>
-      <div class="pipe"><span>Lead + notes</span><i>→</i><span>Rules</span><i>→</i><span>Prompt</span><i>→</i><span class="ai">LLM on OCI</span><i>→</i><span>Priority + next step</span></div>
-      <div class="hint"><b>Next:</b> switch the model to Cohere Command A. On OCI, Gemini is served by Google, while Oracle states that Cohere prompts and outputs stay within the customer's tenancy. One setting, same code.</div>
-    </div>
-    <div class="layers">
-      <div class="layer dl"><div class="hd"><h3>Deep learning: the LLM</h3><span class="tag red">Used by the agent</span></div><p>Gemini 2.5 Flash, offered through OCI Generative AI. Reads each lead's notes and returns intent, priority, next step and an email opener.</p></div>
-      <div class="layer"><div class="hd"><h3>Machine learning: training</h3><span class="tag grey">Done upstream</span></div><p>The model was trained by its maker on large amounts of text. The agent uses it; it does not retrain it.</p></div>
-      <div class="layer"><div class="hd"><h3>No keys anywhere</h3><span class="tag">Platform identity</span></div><p>In production the hosted app calls the model with its own OCI identity, so there is no API key to leak or rotate.</p></div>
-      <div class="layer"><div class="hd"><h3>Plain code: the rules</h3><span class="tag grey">Not AI</span></div><p>Catches missing IDs, bad emails and odd sales stages, so data clean-up stays predictable.</p></div>
-    </div>
-  </div>
-</section>
-
-<section id="stuck">
-  <div class="wrap">
-    <span class="eyebrow">Where teams get stuck</span>
-    <h2>The platform works. Getting there took 15 workarounds.</h2>
-    <p class="sub">Two days of fixes that every team would repeat on its own. This list is the platform team's backlog.</p>
-    <div class="grid g3" id="groups" style="margin-top:30px"></div>
-  </div>
-</section>
-
-<section id="road" class="alt">
-  <div class="wrap">
-    <span class="eyebrow">The plan</span>
-    <h2>A paved road: any team, any agent, <em class="tl">under a day</em></h2>
-    <p class="sub">A four-to-six-week pilot that turns these lessons into a ready path.</p>
-    <div class="grid g4 road" id="road4" style="margin-top:30px"></div>
-    <div class="asks">
-      <div class="lockcard"><h3>Next tests</h3><ul><li>Switch the model to Cohere Command A so data stays in OCI</li><li>Run the agent's tests in an OCI Sandbox</li><li>Second app with persistent storage: files survive a restart</li><li>Allow two replicas and load-test the autoscaling</li></ul></div>
-      <div class="lockcard" style="border-color:rgba(232,115,95,.6)"><h3>The ask</h3><ul><li>Approve a four-to-six-week pilot of the paved road</li><li>Two product teams to try it with a real agent</li><li>Review the results together at the end</li></ul></div>
-    </div>
-  </div>
-</section>
 
 <footer>
   <div class="wrap">
-    <span>Agents on OCI by Lakhshit · a hands-on proof on OCI Enterprise AI Hosted Applications · December 2026</span>
-    <span>Reference: <a href="https://blogs.oracle.com/ai-and-datascience/building-agents-oci-eai-hostedapp-sandbox">Oracle blog: From agent prototype to production</a></span>
+    <span>Agents on OCI by Lakhshit · December 2026</span>
+    <span>Reference: <a href="https://blogs.oracle.com/ai-and-datascience/building-agents-oci-eai-hostedapp-sandbox">From agent prototype to production (Oracle blog)</a></span>
   </div>
 </footer>
 
 <script>
 {
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const ic=(c,p)=>`<span class="ic" style="background:${c}22"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg></span>`;
-const I={host:'<rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/>',lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',up:'<path d="M4 17l6-6 4 4 6-8"/><path d="M14 7h6v6"/>',db:'<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',box:'<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/>'};
-const six=[
-['Secure hosting','#6CC3BE',I.host,'','Proven','Oracle runs the agent for us: no servers to look after.','Live on OCI Hosted Applications; two versions deployed.'],
-['Authentication','#6CC3BE',I.lock,'','Proven','Only allowed identities can call the agent.','OCI sign-in: signed calls pass, unsigned calls are blocked, credentials never reach the agent.'],
-['Observability','#D9A441',I.eye,'gold','Enabled','See what the agent is doing.','Platform logging switched on from day one, into its own log group.'],
-['Scaling','#D9A441',I.up,'gold','Set up','More copies start when it gets busy.','Autoscaling on concurrent requests configured; load test is next.'],
-['Persistent storage','#D9A441',I.db,'gold','Learned','Files that survive restarts.','Must be chosen when the app is created. Managed PostgreSQL, Cache and Autonomous DB are also offered.'],
-['Sandboxes','#B9AFA9',I.box,'grey','Next','A safe, temporary machine in OCI to test code.','Tested on a laptop and in a local container; the OCI Sandbox run is next.']];
-document.getElementById('six').innerHTML=six.map(([t,c,p,cls,l,m,h])=>`<div class="prod">${ic(c,p)}<span class="tag ${cls} st">${esc(l)}</span><h3>${esc(t)}</h3><p>${esc(m)}</p><p class="how">${esc(h)}</p></div>`).join('');
-
-const steps=[['Build','Day 1','Wrote the agent and its tests; ran them on a laptop.'],['Package','Day 1','Put it in a container so it runs the same anywhere.'],['Store','Day 1','Uploaded the container to OCI’s private registry.'],['Run','Day 2','Hosted app with OCI sign-in, autoscaling and logging.'],['Upgrade','Day 3','Added the AI model as v0.2, switched with one click.']];
-document.getElementById('steps').innerHTML=steps.map(([t,d,p],i)=>`<div class="step"><div class="dot">${i+1}</div><small>${esc(d)}</small><h3>${esc(t)}</h3><p>${esc(p)}</p></div>`).join('');
-
-const leads=[
-['Priya, Northwind Retail',1,'Downloaded pricing twice; asked about 500 seats and SSO; contract ends in March.','Nurture','High: discovery call on seats, SSO and timeline'],
-['Tom, Contoso',0,'Student who joined a webinar for a university project.','Nurture','Low: send student resources, drop from sales follow-up'],
-['Fabrikam (no lead ID)',1,'Champion left last month; new IT director unknown; stalled six weeks.','Route to sales, missing ID flagged','High: find and contact the new IT director'],
-['Li, Adatum',0,'Happy customer for two years on 50 seats; Singapore office in Q2.','Upsell','High: talk about the Singapore expansion']];
-document.getElementById('leads').innerHTML=leads.map(([n,hot,note,r,a])=>`<div class="ld${hot?' hot':''}"><div class="hd"><h3>${esc(n)}</h3><span class="tag ${hot?'red':''}">${hot?'AI caught it':'AI agrees'}</span></div><p class="note">${esc(note)}</p><div class="vs"><div class="r"><em>Simple rules</em><b>${esc(r)}</b></div><div class="a"><em>AI model</em><b>${esc(a)}</b></div></div></div>`).join('');
-
-const groups=[
-['Laptop and network',['Company proxy blocked package installs','Linux subsystem could not reach the proxy until its networking was changed','Proxy certificate inspection broke container image downloads','No Docker available; built the image with Podman instead','Cloud sign-in session expires after about an hour']],
-['Access and registry',['Registry login needs a separate auth token and an unusual username format','A first push would put the repository in the wrong compartment','Permissions spread across many policies and hard to read','No way to confirm the runtime could pull the image until it was tried']],
-['Platform and AI',['Apps with OCI sign-in use a different address than the blog shows','Unsigned calls return 404, which looks like a wrong address','Models listed in the console were not all callable in the region','The container disk is read-only; agents cannot write files without storage','Storage, network and sign-in are fixed once the app is created','One deployment per app: new versions are added and activated as artifacts']]];
-document.getElementById('groups').innerHTML=groups.map(([t,l])=>`<div class="prod blk"><h3>${esc(t)}<b>${l.length}</b></h3><ul>${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
-
-const road=[['Weeks 1 to 2','Golden template',['Agent starter with tests','Container image that works read-only','Model access through app identity']],['Weeks 2 to 3','One pipeline',['Build, scan and push','Add, activate and roll back versions','Sandbox test gate before release']],['Weeks 3 to 4','Safe defaults',['OCI sign-in and Vault secrets','Approved models per region','Logging and alerts on by default']],['Weeks 4 to 6','Self-service',['One command to onboard a team','Guide for sign-in, storage and network','Two pilot teams live']]];
-document.getElementById('road4').innerHTML=road.map(([w,t,l])=>`<div class="out"><small>${esc(w)}</small><h3>${esc(t)}</h3><ul>${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
-
-document.querySelectorAll('.art .hot[data-go]').forEach(g=>{const go=()=>{const t=document.querySelector(g.dataset.go);if(t)t.scrollIntoView({behavior:'smooth'})};g.addEventListener('click',go);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
+const L=[
+{id:'L-2001',name:'Priya',co:'Northwind Retail',stage:'MQL',score:55,notes:'Downloaded the pricing guide twice this week. Asked on chat whether we support 500 seats and SSO. Contract with current vendor ends in March.',
+ r:{id:'L-2001',stage:'mql',action:'nurture_campaign',issues:[]},
+ ai:{intent:'Evaluating new vendor for large-scale software solution with specific feature needs (SSO, 500 seats).',priority:'high',next:'Sales rep to call Priya to discuss specific requirements (500 seats, SSO) and current vendor contract timeline.',reason:'The lead shows high intent through repeated pricing guide downloads, specific feature inquiries (500 seats, SSO), and a clear vendor contract end date in March.',email:"Hi Priya, I noticed you've been exploring our pricing and had some questions about supporting 500 seats and SSO, and I'd be happy to help."}},
+{id:'L-2002',name:'Tom',co:'Contoso',stage:'lead',score:12,notes:'Student, signed up for the free webinar for a university project.',
+ r:{id:'L-2002',stage:'lead',action:'nurture_campaign',issues:[]},
+ ai:{intent:'Information for a university project',priority:'low',next:'Send an email offering academic resources or directing to a student program, if available, and remove from sales cadences.',reason:'The lead is a student using the information for an academic project, not a potential B2B customer.',email:"Hi Tom, thanks for attending our recent webinar! We noticed you're working on a university project and wanted to see if we could help."}},
+{id:'',name:'Ana',co:'Fabrikam',stage:'opp',score:80,notes:'Champion left the company last month. New IT director unknown. Deal stalled for 6 weeks.',
+ r:{id:'generated-c1408422',stage:'opportunity',action:'route_to_sales',issues:['missing lead_id']},
+ ai:{intent:'Re-engage and revive a stalled opportunity due to a key contact leaving',priority:'high',next:'Research and identify the new IT Director at Fabrikam to re-establish contact.',reason:'The deal is stalled at the opportunity stage with a high score due to a critical contact leaving, requiring immediate attention to prevent loss.',email:"Hi Ana, I hope you're having a productive week; I'm reaching out to follow up on our previous discussions and see how we can best support Fabrikam given recent team changes."}},
+{id:'L-2004',name:'Li',co:'Adatum',stage:'closed won',score:null,notes:'Happy customer for 2 years, using 50 seats. Mentioned expansion to the Singapore office in Q2.',
+ r:{id:'L-2004',stage:'customer',action:'upsell_campaign',issues:[]},
+ ai:{intent:'Expansion to Singapore office',priority:'high',next:'Sales to proactively reach out to discuss Singapore expansion plans and timeline.',reason:'This is an existing, happy customer with a clear, upcoming expansion opportunity, indicating high potential for increased revenue.',email:"Hope you're having a great week! I wanted to follow up on your recent mention of expanding to your Singapore office in Q2."}}];
+const ACT={nurture_campaign:'Nurture campaign',route_to_sales:'Route to sales',upsell_campaign:'Upsell campaign',needs_review:'Needs review'};
+const sel=new Set([0,2]);
+const list=document.getElementById('list'),out=document.getElementById('out'),meta=document.getElementById('meta'),st=document.getElementById('status'),run=document.getElementById('run'),signed=document.getElementById('signed'),swl=document.getElementById('swl');
+const drawList=()=>{list.innerHTML=L.map((l,i)=>`<label class="item${sel.has(i)?' on':''}"><input type="checkbox" data-i="${i}"${sel.has(i)?' checked':''}><span class="body"><span class="nm">${esc(l.name)}, ${esc(l.co)}</span><span class="sub">${l.id?esc(l.id):'<em>no lead ID</em>'} · ${esc(l.stage)}${l.score!=null?' · score '+l.score:''}</span><span class="nt">${esc(l.notes)}</span></span></label>`).join('');};
+drawList();
+list.addEventListener('change',e=>{const i=+e.target.dataset.i;e.target.checked?sel.add(i):sel.delete(i);drawList();});
+document.getElementById('all').addEventListener('click',()=>{L.forEach((_,i)=>sel.add(i));drawList();});
+signed.addEventListener('change',()=>{swl.textContent=signed.checked?'Signed with OCI identity':'No sign-in (stranger)';document.getElementById('app').classList.toggle('unsigned',!signed.checked);});
+const card=(l,i)=>`<article class="res ${l.ai.priority}" style="animation-delay:${i*0.25}s"><div class="rh"><h3>${esc(l.name)}, ${esc(l.co)}</h3><span class="pr ${l.ai.priority}">AI priority: ${esc(l.ai.priority)}</span></div>
+<div class="vs"><div class="r"><em>Rules said</em><b>${esc(ACT[l.r.action]||l.r.action)}</b>${l.r.issues.length?`<small>Flagged: ${esc(l.r.issues.join(', '))}</small>`:''}</div><div class="a"><em>AI next step</em><b>${esc(l.ai.next)}</b></div></div>
+<p class="why"><span>Why:</span> ${esc(l.ai.reason)}</p><p class="mail"><span>Email opener:</span> “${esc(l.ai.email)}”</p></article>`;
+let busy=false;
+run.addEventListener('click',()=>{
+  if(busy)return;
+  if(!sel.size){st.textContent='Select at least one lead';st.className='status warn';return;}
+  busy=true;run.disabled=true;meta.textContent='';
+  const picks=[...sel].sort().map(i=>L[i]);
+  if(!signed.checked){
+    st.textContent='Sending…';st.className='status';out.innerHTML='<div class="wait"><span></span><span></span><span></span></div>';
+    setTimeout(()=>{st.textContent='404 · blocked by OCI';st.className='status bad';
+      out.innerHTML='<div class="blocked"><b>The required information to complete authentication was not provided or was incorrect.</b><p>OCI rejected the request at the door. It never reached the agent. Switch “Signed with OCI identity” back on to run it.</p></div>';
+      meta.innerHTML='<span>No identity attached</span><span>Agent code not reached</span>';busy=false;run.disabled=false;},900);
+    return;
+  }
+  st.textContent='Agent thinking…';st.className='status think';
+  out.innerHTML='<div class="wait"><span></span><span></span><span></span><p>Rules clean the records, then the AI model reads each lead’s notes</p></div>';
+  setTimeout(()=>{
+    out.innerHTML=picks.map(card).join('');
+    st.textContent='200 OK';st.className='status ok';
+    const hi=picks.filter(l=>l.ai.priority==='high').length;
+    meta.innerHTML=`<span>${picks.length} lead${picks.length>1?'s':''} · ${hi} high priority</span><span>Model: LLM via OCI Generative AI</span><span>Replica …deplok9c58 · v0.2.0</span>`;
+    busy=false;run.disabled=false;
+  },1300+picks.length*350);
+});
 }
 </script>
 </body>
