@@ -103,3 +103,39 @@ h1 em.tl{background:linear-gradient(90deg,#6CC3BE,#D9A441);-webkit-background-cl
   .bar{gap:8px}
 }
 @media (prefers-reduced-motion:reduce){.res{opacity:1;transform:none;animation:none}.wait span,.live i{animation:none}}
+
+/* hero art reused, request trace, signals, summary */
+.hero .art{margin-top:10px}
+.appsec{padding-top:56px}
+.trace{padding:22px 26px 18px;border-bottom:1px solid var(--line);background:radial-gradient(600px 120px at 50% 0,rgba(63,161,156,.12),transparent 70%)}
+.rail{position:relative;height:4px;margin:0 calc(100%/12);background:#3A3330;border-radius:2px;top:23px}
+.rail .fill{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:2px;background:linear-gradient(90deg,#3FA19C,#D9A441,#E8735F);transition:width .45s ease}
+.rail .fill.bad{background:#E8735F}
+.pkt{position:absolute;top:-6px;left:0;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:#fff;box-shadow:0 0 0 5px rgba(108,195,190,.35),0 0 18px #6CC3BE;transition:left .45s ease;opacity:.9}
+.pkt.stop{background:#E8735F;box-shadow:0 0 0 5px rgba(232,115,95,.35),0 0 18px #E8735F}
+.stations{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));position:relative}
+.stations li{text-align:center;display:flex;flex-direction:column;align-items:center;gap:3px;color:#8F8580;transition:color .3s}
+.stations .ico{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:#1D1918;border:2px solid #3A3330;color:#8F8580;margin-bottom:6px;transition:.3s;position:relative;z-index:1}
+.stations b{color:#D8CFCA;font-size:.92rem}
+.stations small{font-size:.8rem}
+.stations li.active .ico{border-color:#D9A441;color:#D9A441;box-shadow:0 0 0 6px rgba(217,164,65,.15);transform:scale(1.08)}
+.stations li.done .ico,.stations li.ok .ico{border-color:#3FA19C;color:#6CC3BE;background:#16302E}
+.stations li.bad .ico{border-color:#E8735F;color:#E8735F;background:#3A1A14;box-shadow:0 0 0 6px rgba(232,115,95,.18)}
+.stations li.bad b{color:#E8735F}
+.stations li:nth-child(5) .ico{border-style:dashed}
+mark{background:rgba(217,164,65,.18);color:#F2D9A6;border-radius:4px;padding:0 3px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chips span{font-size:.78rem;padding:3px 10px;border-radius:20px;background:rgba(217,164,65,.14);color:#F2D9A6;border:1px solid rgba(217,164,65,.3)}
+.sum{margin-bottom:12px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#1D1918}
+.meter{display:flex;height:10px;border-radius:6px;overflow:hidden;background:#2C2624}
+.meter .h{background:linear-gradient(90deg,#C74634,#E8735F);transition:width .6s}
+.meter .l{background:#5A514D}
+.leg{display:flex;gap:18px;margin-top:8px;font-size:.85rem;color:#D8CFCA}
+.leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.leg i.h{background:#E8735F}.leg i.l{background:#5A514D}
+.blocked svg{margin-bottom:4px}
+@media (max-width:760px){
+  .rail{display:none}
+  .stations{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:14px}
+  .trace{padding:18px 14px}
+}
