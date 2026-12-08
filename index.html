@@ -14,7 +14,7 @@
   <header class="top">
     <div class="wrap">
       <a class="brand" href="/"><span class="mk tl">AO</span><span><b>Agents on OCI</b><small>by Lakhshit</small></span></a>
-      <nav class="links"><span class="live"><i></i>Agent v0.5.1 · live on OCI Hyderabad</span><a class="btn primary small" href="https://inference.generativeai.ap-hyderabad-1.oci.oraclecloud.com/20251112/hostedApplications/ocid1.generativeaihostedapplication.oc1.ap-hyderabad-1.amaaaaaau6bxbdqawobcqes5qk6c2ek3hhyqetdrufyjsmjqpavmvodz2lcq/actions/invoke/" id="navCta">Sign in</a></nav>
+      <nav class="links"><span class="live"><i></i>Agent v0.6 · live on OCI</span><a class="btn primary small" href="https://inference.generativeai.ap-hyderabad-1.oci.oraclecloud.com/20251112/hostedApplications/ocid1.generativeaihostedapplication.oc1.ap-hyderabad-1.amaaaaaau6bxbdqawobcqes5qk6c2ek3hhyqetdrufyjsmjqpavmvodz2lcq/actions/invoke/" id="navCta">Sign in</a></nav>
     </div>
   </header>
 
@@ -23,7 +23,7 @@
       <div>
         <span class="eyebrow">Lead triage agent</span>
         <h1>Which lead should sales call <em class="tl">first?</em></h1>
-        <p class="lead">An AI agent running live on OCI Enterprise AI Hosted Applications. Rules clean each CRM record; Cohere Command A, hosted by Oracle in Hyderabad, reads the sales notes and recommends the next step.</p>
+        <p class="lead">An AI agent running live on OCI Enterprise AI Hosted Applications. Rules clean each CRM record; Cohere Command A, hosted by Oracle on OCI, reads the sales notes and recommends the next step.</p>
         <div class="actions">
           <a class="btn primary" href="https://inference.generativeai.ap-hyderabad-1.oci.oraclecloud.com/20251112/hostedApplications/ocid1.generativeaihostedapplication.oc1.ap-hyderabad-1.amaaaaaau6bxbdqawobcqes5qk6c2ek3hhyqetdrufyjsmjqpavmvodz2lcq/actions/invoke/">Sign in to run the agent <span aria-hidden="true">→</span></a><a class="btn ghost" href="#proof">See the proof</a>
         </div>
@@ -227,7 +227,7 @@ const N=[
  {k:'rules',x:312,y:200,w:258,h:50,t:'Rules',s:'clean each CRM record',c:'#EFEAE6',tag:'Plain code',d:['Missing IDs, bad emails, unknown stages','Normalises stages such as "Sales Qualified" to sql','Predictable: the same input gives the same output']},
  {k:'llmc',x:312,y:264,w:258,h:50,t:'LLM client',s:'app identity · no keys',c:'#E8735F',tag:'AI call',d:['Builds a prompt from each lead and its notes','Signs with the hosted app’s own OCI identity','If the model fails, rules still answer']},
  {k:'scale',x:312,y:332,w:258,h:50,t:'Autoscaler',s:'concurrent requests · 4',c:'#D9A441',tag:'Scaling',d:['Adds replicas when one copy has more than 4 requests in flight','One replica in this setup','Scales on requests, not CPU, because the agent waits on the model']},
- {k:'llm',x:612,y:196,w:136,h:72,t:'OCI Gen AI',s:'Cohere Command A',c:'#D9A441',tag:'AI model',d:['Oracle-hosted model in Hyderabad: data stays in OCI','Reads notes, returns intent, priority, next step','Chosen after testing all 10 listed models: 2 callable']},
+ {k:'llm',x:612,y:196,w:136,h:72,t:'OCI Gen AI',s:'Cohere Command A',c:'#D9A441',tag:'AI model',d:['Oracle-hosted model: data stays in OCI','Reads notes, returns intent, priority, next step','Chosen after testing all 10 listed models: 2 callable']},
  {k:'store',x:612,y:324,w:136,h:58,t:'OCI PostgreSQL',s:'saved runs',c:'#D9A441',tag:'Storage',d:['Managed database attached when the app is created','Connection arrives as an environment variable; no password in code','History survived the move from v0.5.0 to v0.5.1']}];
 const E=[['you','iam','M160 226 L188 226','#6CC3BE'],['bad','iam','M160 328 L170 328','#E8735F',1],['iam','agent','M262 226 C 286 226, 288 161, 312 161','#6CC3BE'],['agent','rules','M441 186 L441 200','#EFEAE6'],['rules','llmc','M441 250 L441 264','#EFEAE6'],['llmc','llm','M570 289 C 592 289, 590 232, 612 232','#E8735F'],['reg','agent','M120 72 C 130 104, 380 100, 400 136','#D9A441'],['agent','log','M540 136 C 570 110, 630 100, 640 72','#6CC3BE'],['store','scale','M612 353 L570 353','#D9A441']];
 const sys=document.getElementById('sys'),det=document.getElementById('det');
